@@ -1,0 +1,362 @@
+ <!DOCTYPE html>
+ <html lang="zh-CN">
+ <head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Yomoshi 洋魔師 — 工作台</title>
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%238b5cf6'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>洋</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+ <div class="app-layout">
+   <!-- Sidebar -->
+   <aside class="sidebar">
+     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+       <a href="index.html" class="sidebar-logo" style="text-decoration:none">
+         <div class="nav-logo-icon">洋</div>
+         Yomoshi
+       </a>
+       <button class="btn btn-ghost btn-sm sidebar-toggle" style="font-size:20px">☰</button>
+     </div>
+ 
+     <div class="sidebar-section-label">工具箱</div>
+     <nav class="sidebar-nav">
+       <button class="sidebar-nav-item active" data-page="dashboard">
+         <span class="icon">📊</span> 工作台
+       </button>
+       <button class="sidebar-nav-item" data-page="trend-scanner">
+         <span class="icon">🔍</span> 趋势扫描仪
+       </button>
+       <button class="sidebar-nav-item" data-page="script-studio">
+         <span class="icon">📝</span> 脚本工坊
+       </button>
+       <button class="sidebar-nav-item" data-page="visual-studio">
+         <span class="icon">🎨</span> 视觉分镜师
+       </button>
+       <button class="sidebar-nav-item" data-page="calendar">
+         <span class="icon">📅</span> 内容日历
+       </button>
+     </nav>
+ 
+     <div class="sidebar-section-label">资源</div>
+     <nav class="sidebar-nav" style="flex:1">
+       <a href="#" class="sidebar-nav-item" onclick="showToast('📚 模板库即将上线','info')">
+         <span class="icon">📚</span> 模板库
+       </a>
+       <a href="#" class="sidebar-nav-item" onclick="showToast('📖 教程即将上线','info')">
+         <span class="icon">📖</span> 教程
+       </a>
+     </nav>
+ 
+     <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px">
+       <div style="display:flex;align-items:center;gap:10px;padding:8px 12px">
+         <div style="width:32px;height:32px;border-radius:8px;background:var(--gradient-main);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700">Y</div>
+         <div>
+           <div style="font-size:13px;font-weight:600;color:var(--text-primary)">试用用户</div>
+           <div style="font-size:11px;color:var(--text-muted)">Free 计划 · <a href="index.html#pricing" style="color:var(--accent-light);text-decoration:none">升级</a></div>
+         </div>
+       </div>
+       <hr class="page-divider">
+       <div style="text-align:center">
+         <span style="font-size:11px;color:var(--text-muted)">今日剩余：5 次分析</span>
+       </div>
+     </div>
+   </aside>
+ 
+   <!-- Main Content -->
+   <main class="main-content">
+ 
+     <!-- ========== DASHBOARD ========== -->
+     <div id="page-dashboard" class="app-page active">
+       <div class="page-header">
+         <h1>📊 工作台</h1>
+         <p>你的内容出海总控中心 — 今天的创作进度一目了然</p>
+       </div>
+ 
+       <div class="stats-grid">
+         <div class="stat-card">
+           <div class="stat-card-header">
+             <span class="stat-card-label">本月内容</span>
+             <div class="stat-card-icon" style="background:rgba(139,92,246,0.15)">📹</div>
+           </div>
+           <div class="stat-card-value">12</div>
+           <div class="stat-card-change up">↑ 本月目标 30</div>
+         </div>
+         <div class="stat-card">
+           <div class="stat-card-header">
+             <span class="stat-card-label">总播放量</span>
+             <div class="stat-card-icon" style="background:rgba(6,182,212,0.15)">👁️</div>
+           </div>
+           <div class="stat-card-value">8.2K</div>
+           <div class="stat-card-change up">↑ 较上月 +156%</div>
+         </div>
+         <div class="stat-card">
+           <div class="stat-card-header">
+             <span class="stat-card-label">粉丝增长</span>
+             <div class="stat-card-icon" style="background:rgba(16,185,129,0.15)">📈</div>
+           </div>
+           <div class="stat-card-value">+342</div>
+           <div class="stat-card-change up">↑ 本周 +89</div>
+         </div>
+         <div class="stat-card">
+           <div class="stat-card-header">
+             <span class="stat-card-label">预估收入</span>
+             <div class="stat-card-icon" style="background:rgba(245,158,11,0.15)">💰</div>
+           </div>
+           <div class="stat-card-value">$47</div>
+           <div class="stat-card-change up">↑ +$12 来自上周</div>
+         </div>
+       </div>
+ 
+       <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+         <div class="app-card">
+           <div class="app-card-header">
+             <h2>🔥 最新趋势分析</h2>
+             <button class="btn btn-sm btn-ghost" onclick="showAppPage('trend-scanner');document.querySelector('[data-page=trend-scanner]')?.classList.add('active');document.querySelector('[data-page=dashboard]')?.classList.remove('active')">查看全部 →</button>
+           </div>
+           <div class="app-card-body">
+             <div style="display:flex;flex-direction:column;gap:12px">
+               <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-primary);border-radius:8px">
+                 <div>
+                   <div style="font-size:14px;font-weight:600">"为什么年轻人开始逃离大厂"</div>
+                   <div style="font-size:12px;color:var(--text-muted);margin-top:2px">情感共鸣 · 高适配度</div>
+                 </div>
+                 <span class="tag tag-emerald">⭐ 8.5</span>
+               </div>
+               <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-primary);border-radius:8px">
+                 <div>
+                   <div style="font-size:14px;font-weight:600">"3 个让你效率翻倍的隐藏技巧"</div>
+                   <div style="font-size:12px;color:var(--text-muted);margin-top:2px">干货教程 · 中等适配度</div>
+                 </div>
+                 <span class="tag tag-purple">⭐ 7.2</span>
+               </div>
+               <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-primary);border-radius:8px">
+                 <div>
+                   <div style="font-size:14px;font-weight:600">"一个中国人的非洲打工实录"</div>
+                   <div style="font-size:12px;color:var(--text-muted);margin-top:2px">猎奇叙事 · 极高适配度</div>
+                 </div>
+                 <span class="tag tag-cyan">⭐ 9.1</span>
+               </div>
+             </div>
+           </div>
+         </div>
+ 
+         <div class="app-card">
+           <div class="app-card-header">
+             <h2>⏰ 近期发布计划</h2>
+             <span class="subtitle">本周 3 篇</span>
+           </div>
+           <div class="app-card-body">
+             <div style="display:flex;flex-direction:column;gap:12px">
+               <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg-primary);border-radius:8px">
+                 <div style="width:4px;height:32px;border-radius:2px;background:var(--accent)"></div>
+                 <div style="flex:1">
+                   <div style="font-size:13px;font-weight:600">今天 · 脚本撰写中</div>
+                   <div style="font-size:12px;color:var(--text-muted)">冷知识：为什么猫会怕黄瓜</div>
+                 </div>
+               </div>
+               <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg-primary);border-radius:8px">
+                 <div style="width:4px;height:32px;border-radius:2px;background:var(--cyber)"></div>
+                 <div style="flex:1">
+                   <div style="font-size:13px;font-weight:600">明天 · 分镜设计</div>
+                   <div style="font-size:12px;color:var(--text-muted)">情感故事：凌晨三点的便利店</div>
+                 </div>
+               </div>
+               <div style="display:flex;align-items:center;gap:12px;padding:10px;background:var(--bg-primary);border-radius:8px">
+                 <div style="width:4px;height:32px;border-radius:2px;background:var(--warning)"></div>
+                 <div style="flex:1">
+                   <div style="font-size:13px;font-weight:600">后天 · 制作中</div>
+                   <div style="font-size:12px;color:var(--text-muted)">干货：5个ChatGPT隐藏指令</div>
+                 </div>
+               </div>
+             </div>
+           </div>
+         </div>
+       </div>
+ 
+       <div class="app-card" style="margin-top:20px">
+         <div class="app-card-header">
+           <h2>🚀 快速开始</h2>
+         </div>
+         <div class="app-card-body">
+           <div style="display:flex;gap:12px;flex-wrap:wrap">
+             <button class="btn btn-primary" onclick="showAppPage('trend-scanner');document.querySelector('[data-page=trend-scanner]')?.classList.add('active');document.querySelector('[data-page=dashboard]')?.classList.remove('active')">🔍 分析一个趋势</button>
+             <button class="btn btn-secondary" onclick="showAppPage('script-studio');document.querySelector('[data-page=script-studio]')?.classList.add('active');document.querySelector('[data-page=dashboard]')?.classList.remove('active')">✍️ 写一个脚本</button>
+             <button class="btn btn-secondary" onclick="showAppPage('visual-studio');document.querySelector('[data-page=visual-studio]')?.classList.add('active');document.querySelector('[data-page=dashboard]')?.classList.remove('active')">🎨 做一个分镜</button>
+           </div>
+         </div>
+       </div>
+     </div>
+ 
+     <!-- ========== TREND SCANNER ========== -->
+     <div id="page-trend-scanner" class="app-page">
+       <div class="page-header">
+         <h1>🔍 趋势扫描仪</h1>
+         <p>粘贴一个你在国内看到的爆款选题，AI 分析它的爆款逻辑并给出出海改编建议</p>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>选题输入</h2>
+           <span class="subtitle">今天剩余: 5 次分析</span>
+         </div>
+         <div class="app-card-body">
+           <form id="trend-form">
+             <div class="form-group">
+               <label class="form-label">描述你看到的爆款内容</label>
+               <textarea class="form-textarea" rows="4" placeholder="例如：小红书上一篇文章讲一个普通女生坚持健身3年的变化，前后对比反差巨大，评论区都在说'这也太励志了'，点赞50w+。请分析这个选题为什么火，以及如何改成海外动漫内容..."></textarea>
+             </div>
+             <button type="submit" class="btn btn-primary">🔍 分析趋势</button>
+           </form>
+           <div id="trend-result" class="result-card">
+             <h4>📋 趋势分析报告</h4>
+             <div class="result-content"></div>
+           </div>
+         </div>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>💡 试试这些热门方向</h2>
+         </div>
+         <div class="app-card-body">
+           <div style="display:flex;flex-wrap:wrap;gap:8px">
+             <span class="tag tag-purple" style="cursor:pointer;padding:6px 14px;font-size:13px" onclick="fillTrend('抖音上一条讲'人性阴暗面'的短剧，反转三次，最后揭示主角其实是个好人，评论区炸了')">短剧反转</span>
+             <span class="tag tag-cyan" style="cursor:pointer;padding:6px 14px;font-size:13px" onclick="fillTrend('小红书穿搭博主的'普通女生vs精致女生'对比，评论区疯狂@闺蜜')">对比反差</span>
+             <span class="tag tag-emerald" style="cursor:pointer;padding:6px 14px;font-size:13px" onclick="fillTrend('B站上一条讲'为什么古代皇帝大多短命'的冷知识视频，播放量500w+')">冷知识</span>
+             <span class="tag tag-orange" style="cursor:pointer;padding:6px 14px;font-size:13px" onclick="fillTrend('抖音挑战：一周不玩手机会发生什么？记录每天的焦虑和最终收获')">挑战记录</span>
+             <span class="tag tag-purple" style="cursor:pointer;padding:6px 14px;font-size:13px" onclick="fillTrend('小红书上'30岁重启人生'系列，从离婚/失业到逆袭，每一篇都爆')">人生重启</span>
+           </div>
+         </div>
+       </div>
+     </div>
+ 
+     <!-- ========== SCRIPT STUDIO ========== -->
+     <div id="page-script-studio" class="app-page">
+       <div class="page-header">
+         <h1>📝 脚本工坊</h1>
+         <p>把你的想法变成适合海外平台（YouTube Shorts / TikTok / Reels）的动漫视频脚本</p>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>脚本生成</h2>
+           <span class="subtitle">限时 60s 以内的短视频</span>
+         </div>
+         <div class="app-card-body">
+           <form id="script-form">
+             <div class="form-group">
+               <label class="form-label">中文内容想法</label>
+               <textarea class="form-textarea" rows="4" placeholder="描述你想讲的故事或想表达的主题。例如：想做一个关于'跨文化友谊'的动漫短视频，讲一个中国留学生在日本便利店打工时，和一个常客老太太因为一支冰淇淋成为朋友的故事。要温暖、治愈、带一点幽默。"></textarea>
+             </div>
+             <div class="form-group">
+               <label class="form-label">脚本时长</label>
+               <select class="form-select">
+                 <option value="short">15-30 秒（Shorts 黄金时长）</option>
+                 <option value="medium" selected>30-60 秒（推荐）</option>
+                 <option value="long">60-90 秒（深度内容）</option>
+               </select>
+             </div>
+             <button type="submit" class="btn btn-primary">✨ 生成脚本</button>
+           </form>
+           <div id="script-result" class="result-card">
+             <h4>📜 脚本</h4>
+             <div class="result-content"></div>
+           </div>
+         </div>
+       </div>
+     </div>
+ 
+     <!-- ========== VISUAL STUDIO ========== -->
+     <div id="page-visual-studio" class="app-page">
+       <div class="page-header">
+         <h1>🎨 视觉分镜师</h1>
+         <p>描述你的场景，AI 推荐动漫风格、配色方案和分镜脚本，直接喂给 Midjourney / DALL-E</p>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>场景描述</h2>
+         </div>
+         <div class="app-card-body">
+           <form id="visual-form">
+             <div class="form-group">
+               <label class="form-label">描述你想呈现的场景或画面</label>
+               <textarea class="form-textarea" rows="3" placeholder="例如：主角在深夜的便利店门口遇到一只会说话的猫，猫邀请他进入一个隐藏在自动售货机后面的魔法世界..."></textarea>
+             </div>
+             <button type="submit" class="btn btn-primary">🎨 生成分镜</button>
+           </form>
+           <div id="visual-result" class="result-card">
+             <h4>🎬 分镜方案</h4>
+             <div class="result-content"></div>
+           </div>
+         </div>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>✨ 场景灵感</h2>
+           <span class="subtitle">点击使用</span>
+         </div>
+         <div class="app-card-body">
+           <div id="scene-ideas" class="template-grid"></div>
+         </div>
+       </div>
+     </div>
+ 
+     <!-- ========== CALENDAR ========== -->
+     <div id="page-calendar" class="app-page">
+       <div class="page-header">
+         <h1>📅 内容日历</h1>
+         <p>规划你的发布节奏，保持稳定更新——内容出海最重要的就是持续输出</p>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>📆 本月日历</h2>
+           <span class="subtitle">带点的日期有发布计划</span>
+         </div>
+         <div class="app-card-body">
+           <div id="calendar-view"></div>
+         </div>
+       </div>
+ 
+       <div class="app-card">
+         <div class="app-card-header">
+           <h2>📋 本周待办</h2>
+         </div>
+         <div class="app-card-body">
+           <div style="display:flex;flex-direction:column;gap:12px">
+             <label style="display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer">
+               <input type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
+               <span style="flex:1;font-size:14px">分析国内热门选题 × 3</span>
+               <span class="tag tag-purple" style="font-size:11px">趋势扫描仪</span>
+             </label>
+             <label style="display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer">
+               <input type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
+               <span style="flex:1;font-size:14px">完成本周脚本翻译和本地化</span>
+               <span class="tag tag-cyan" style="font-size:11px">脚本工坊</span>
+             </label>
+             <label style="display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer">
+               <input type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
+               <span style="flex:1;font-size:14px">用 Midjourney 生成第一幕场景</span>
+               <span class="tag tag-emerald" style="font-size:11px">视觉分镜</span>
+             </label>
+             <label style="display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer">
+               <input type="checkbox" style="width:18px;height:18px;accent-color:var(--accent)">
+               <span style="flex:1;font-size:14px">剪辑 + 发布到 YouTube Shorts</span>
+               <span class="tag tag-orange" style="font-size:11px">发布</span>
+             </label>
+           </div>
+         </div>
+       </div>
+     </div>
+ 
+   </main>
+ </div>
+ 
+ <script src="js/app.js"></script>
+ </body>
+ </html>
